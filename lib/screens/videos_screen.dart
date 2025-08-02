@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../models/video.dart';
 
 class VideosScreen extends StatelessWidget {
   const VideosScreen({super.key});

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/script.dart';
 import '../services/database_service.dart';
-import '../theme/colors.dart';
-import '../theme/typography.dart';
-import '../theme/elevation.dart';
+import '../services/onboarding_service.dart';
+import '../widgets/gradient_button.dart';
 import 'teleprompter_player_screen.dart';
 
 class ScriptEditorScreen extends StatefulWidget {
@@ -19,6 +18,13 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
   late TextEditingController _titleController;
   late TextEditingController _contentController;
   bool _isModified = false;
+  
+  // Global keys for tutorial coach marks
+  final GlobalKey _titleFieldKey = GlobalKey();
+  final GlobalKey _contentFieldKey = GlobalKey();
+  final GlobalKey _previewButtonKey = GlobalKey();
+  final GlobalKey _recordButtonKey = GlobalKey();
+  final GlobalKey _saveButtonKey = GlobalKey();
 
   @override
   void initState() {
@@ -29,6 +35,30 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
     // Listen for changes to mark as modified
     _titleController.addListener(_onTextChanged);
     _contentController.addListener(_onTextChanged);
+    
+    // Show tutorial on first visit
+    _checkAndShowTutorial();
+  }
+  
+  void _checkAndShowTutorial() async {
+    final isTutorialShown = await OnboardingService.isTutorialShown();
+    if (!isTutorialShown && widget.script == null && mounted) {
+      // Only show tutorial for new scripts and if not shown before
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Future.delayed(const Duration(milliseconds: 500), () {
+          if (mounted) {
+            final targets = OnboardingService.createScriptEditorTargets(
+              titleFieldKey: _titleFieldKey,
+              contentFieldKey: _contentFieldKey,
+              previewButtonKey: _previewButtonKey,
+              recordButtonKey: _recordButtonKey,
+              saveButtonKey: _saveButtonKey,
+            );
+            OnboardingService.showTutorial(context, targets);
+          }
+        });
+      });
+    }
   }
 
   void _onTextChanged() {
@@ -74,6 +104,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
         title: Text(widget.script == null ? 'New Script' : 'Edit Script'),
         actions: [
           TextButton(
+            key: _saveButtonKey,
             onPressed: _saveScript,
             child: const Text('Save'),
           ),
@@ -84,6 +115,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
         child: Column(
           children: [
             TextField(
+              key: _titleFieldKey,
               controller: _titleController,
               decoration: const InputDecoration(
                 labelText: 'Script Title',
@@ -94,6 +126,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
             const SizedBox(height: 16),
             Expanded(
               child: TextField(
+                key: _contentFieldKey,
                 controller: _contentController,
                 decoration: const InputDecoration(
                   labelText: 'Script Content',
@@ -110,7 +143,8 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton.icon(
+                  child: GradientButton(
+                    key: _previewButtonKey,
                     onPressed: () {
                       // Navigate to teleprompter player
                       if (_contentController.text.trim().isNotEmpty) {
@@ -129,13 +163,20 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
                         );
                       }
                     },
-                    icon: const Icon(Icons.play_arrow),
-                    label: const Text('Preview'),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.play_arrow, color: Colors.white),
+                        SizedBox(width: 8),
+                        Text('Preview', style: TextStyle(color: Colors.white)),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: ElevatedButton.icon(
+                  child: GradientButton(
+                    key: _recordButtonKey,
                     onPressed: () {
                       // Navigate to recording screen
                       if (_contentController.text.trim().isNotEmpty) {
@@ -146,8 +187,14 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
                         );
                       }
                     },
-                    icon: const Icon(Icons.videocam),
-                    label: const Text('Record'),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.videocam, color: Colors.white),
+                        SizedBox(width: 8),
+                        Text('Record', style: TextStyle(color: Colors.white)),
+                      ],
+                    ),
                   ),
                 ),
               ],

@@ -1,0 +1,192 @@
+{
+  "@@locale": "en",
+  "appTitle": "PrompterPal",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  
+  "homeScreenTitle": "Home",
+  "@homeScreenTitle": {
+    "description": "Title for the home screen"
+  },
+  
+  "scriptsTabTitle": "Scripts",
+  "@scriptsTabTitle": {
+    "description": "Title for the scripts tab"
+  },
+  
+  "videosTabTitle": "Videos",
+  "@videosTabTitle": {
+    "description": "Title for the videos tab"
+  },
+  
+  "settingsTabTitle": "Settings",
+  "@settingsTabTitle": {
+    "description": "Title for the settings tab"
+  },
+  
+  "createNewScript": "Create New Script",
+  "@createNewScript": {
+    "description": "Button text for creating a new script"
+  },
+  
+  "editScript": "Edit Script",
+  "@editScript": {
+    "description": "Button text for editing a script"
+  },
+  
+  "deleteScript": "Delete Script",
+  "@deleteScript": {
+    "description": "Button text for deleting a script"
+  },
+  
+  "scriptTitle": "Script Title",
+  "@scriptTitle": {
+    "description": "Label for script title field"
+  },
+  
+  "scriptContent": "Script Content",
+  "@scriptContent": {
+    "description": "Label for script content field"
+  },
+  
+  "previewScript": "Preview Script",
+  "@previewScript": {
+    "description": "Button text for previewing a script"
+  },
+  
+  "recordVideo": "Record Video",
+  "@recordVideo": {
+    "description": "Button text for recording a video"
+  },
+  
+  "saveScript": "Save Script",
+  "@saveScript": {
+    "description": "Button text for saving a script"
+  },
+  
+  "speed": "Speed",
+  "@speed": {
+    "description": "Label for speed control"
+  },
+  
+  "fontSize": "Font Size",
+  "@fontSize": {
+    "description": "Label for font size control"
+  },
+  
+  "toggleMirrorMode": "Toggle Mirror Mode",
+  "@toggleMirrorMode": {
+    "description": "Tooltip for mirror mode toggle button"
+  },
+  
+  "decreaseSpeed": "Decrease Speed",
+  "@decreaseSpeed": {
+    "description": "Tooltip for decrease speed button"
+  },
+  
+  "increaseSpeed": "Increase Speed",
+  "@increaseSpeed": {
+    "description": "Tooltip for increase speed button"
+  },
+  
+  "decreaseFontSize": "Decrease Font Size",
+  "@decreaseFontSize": {
+    "description": "Tooltip for decrease font size button"
+  },
+  
+  "increaseFontSize": "Increase Font Size",
+  "@increaseFontSize": {
+    "description": "Tooltip for increase font size button"
+  },
+  
+  "resetScrolling": "Reset Scrolling",
+  "@resetScrolling": {
+    "description": "Tooltip for reset scrolling button"
+  },
+  
+  "startScrolling": "Start Scrolling",
+  "@startScrolling": {
+    "description": "Tooltip for start scrolling button"
+  },
+  
+  "pauseScrolling": "Pause Scrolling",
+  "@pauseScrolling": {
+    "description": "Tooltip for pause scrolling button"
+  },
+  
+  "goToRecordingScreen": "Go to Recording Screen",
+  "@goToRecordingScreen": {
+    "description": "Tooltip for recording screen button"
+  },
+  
+  "onboardingImportTitle": "Import",
+  "@onboardingImportTitle": {
+    "description": "Title for import step in onboarding"
+  },
+  
+  "onboardingImportDescription": "Easily import scripts from your device or cloud storage.",
+  "@onboardingImportDescription": {
+    "description": "Description for import step in onboarding"
+  },
+  
+  "onboardingEditTitle": "Edit",
+  "@onboardingEditTitle": {
+    "description": "Title for edit step in onboarding"
+  },
+  
+  "onboardingEditDescription": "Edit and customize your scripts with an intuitive editor.",
+  "@onboardingEditDescription": {
+    "description": "Description for edit step in onboarding"
+  },
+  
+  "onboardingTeleprompterTitle": "Teleprompt",
+  "@onboardingTeleprompterTitle": {
+    "description": "Title for teleprompter step in onboarding"
+  },
+  
+  "onboardingTeleprompterDescription": "Use professional teleprompter features for seamless presentations.",
+  "@onboardingTeleprompterDescription": {
+    "description": "Description for teleprompter step in onboarding"
+  },
+  
+  "done": "Done",
+  "@done": {
+    "description": "Done button text"
+  },
+  
+  "next": "Next",
+  "@next": {
+    "description": "Next button text"
+  },
+  
+  "skip": "Skip",
+  "@skip": {
+    "description": "Skip button text"
+  },
+  
+  "wordsPerMinute": "{count} WPM",
+  "@wordsPerMinute": {
+    "description": "Words per minute display",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "pixelSize": "{size}px",
+  "@pixelSize": {
+    "description": "Pixel size display",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  
+  "countdownGo": "GO!",
+  "@countdownGo": {
+    "description": "Text displayed when countdown reaches zero"
+  }
+}

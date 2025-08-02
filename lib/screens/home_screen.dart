@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../models/script.dart';
 import '../services/database_service.dart';
-import '../theme/colors.dart';
-import '../theme/typography.dart';
-import '../theme/elevation.dart';
+import '../widgets/prompt_tile.dart';
 import 'script_editor_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -44,49 +43,14 @@ class HomeScreen extends StatelessWidget {
             itemCount: scripts.length,
             itemBuilder: (context, index) {
               final script = scripts[index];
-              return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: ListTile(
-                  leading: const Icon(Icons.description),
-                  title: Text(script.title),
-                  subtitle: Text(script.preview),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ScriptEditorScreen(script: script),
-                      ),
-                    );
-                  },
-                  trailing: PopupMenuButton(
-                    onSelected: (value) {
-                      switch (value) {
-                        case 'edit':
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ScriptEditorScreen(script: script),
-                            ),
-                          );
-                          break;
-                        case 'delete':
-                          DatabaseService().deleteScript(script.id);
-                          break;
-                      }
-                    },
-                    itemBuilder: (context) => [
-                      const PopupMenuItem(
-                        value: 'edit',
-                        child: Text('Edit'),
-                      ),
-                      const PopupMenuItem(
-                        value: 'delete',
-                        child: Text('Delete'),
-                      ),
-                    ],
-                  ),
-                ),
-              );
+              return PromptTile(prompt: script)
+                  .animate()
+                  .fade(duration: 600.ms, delay: Duration(milliseconds: index * 100))
+                  .slideY(
+                    begin: 0.2, 
+                    duration: 600.ms, 
+                    delay: Duration(milliseconds: index * 100),
+                  );
             },
           );
         },

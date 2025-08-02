@@ -30,13 +30,13 @@ class AppElevation {
       case level1:
         return [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             offset: const Offset(0, 1),
             blurRadius: 3,
             spreadRadius: 1,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             offset: const Offset(0, 1),
             blurRadius: 1,
             spreadRadius: 0,
@@ -45,13 +45,13 @@ class AppElevation {
       case level2:
         return [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             offset: const Offset(0, 1),
             blurRadius: 5,
             spreadRadius: 0,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             offset: const Offset(0, 2),
             blurRadius: 2,
             spreadRadius: 0,
@@ -60,13 +60,13 @@ class AppElevation {
       case level3:
         return [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             offset: const Offset(0, 1),
             blurRadius: 8,
             spreadRadius: 0,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             offset: const Offset(0, 3),
             blurRadius: 4,
             spreadRadius: 0,
@@ -75,13 +75,13 @@ class AppElevation {
       case level4:
         return [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             offset: const Offset(0, 2),
             blurRadius: 4,
             spreadRadius: -1,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             offset: const Offset(0, 4),
             blurRadius: 5,
             spreadRadius: 0,
@@ -91,13 +91,13 @@ class AppElevation {
       case level6:
         return [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             offset: const Offset(0, 3),
             blurRadius: 5,
             spreadRadius: -1,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             offset: const Offset(0, 6),
             blurRadius: 10,
             spreadRadius: 0,
@@ -107,13 +107,13 @@ class AppElevation {
       case level8:
         return [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             offset: const Offset(0, 5),
             blurRadius: 5,
             spreadRadius: -3,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             offset: const Offset(0, 8),
             blurRadius: 10,
             spreadRadius: 1,
@@ -122,13 +122,13 @@ class AppElevation {
       case level9:
         return [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             offset: const Offset(0, 8),
             blurRadius: 10,
             spreadRadius: -5,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.14),
+            color: Colors.black.withValues(alpha: 0.14),
             offset: const Offset(0, 16),
             blurRadius: 24,
             spreadRadius: 2,

@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import '../theme/colors.dart';
-import '../theme/typography.dart';
-import '../theme/elevation.dart';
 
 class TeleprompterPlayerScreen extends StatefulWidget {
   final String scriptContent;
@@ -144,6 +141,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                 _isMirrored = !_isMirrored;
               });
             },
+            tooltip: 'Toggle Mirror Mode',
           ),
         ],
       ),
@@ -181,7 +179,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
           // Countdown overlay
           if (_showCountdown)
             Container(
-              color: Colors.black.withOpacity(0.8),
+              color: Colors.black.withValues(alpha: 0.8),
               child: Center(
                 child: Text(
                   _countdownSeconds > 0 ? _countdownSeconds.toString() : 'GO!',
@@ -200,7 +198,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
             left: 0,
             right: 0,
             child: Container(
-              color: Colors.black.withOpacity(0.8),
+              color: Colors.black.withValues(alpha: 0.8),
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -218,6 +216,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                               IconButton(
                                 icon: const Icon(Icons.remove, color: Colors.white),
                                 onPressed: () => _adjustSpeed(-20),
+                                tooltip: 'Decrease Speed',
                               ),
                               Text(
                                 '${_scrollSpeed.round()} WPM',
@@ -226,6 +225,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                               IconButton(
                                 icon: const Icon(Icons.add, color: Colors.white),
                                 onPressed: () => _adjustSpeed(20),
+                                tooltip: 'Increase Speed',
                               ),
                             ],
                           ),
@@ -240,6 +240,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                               IconButton(
                                 icon: const Icon(Icons.text_decrease, color: Colors.white),
                                 onPressed: () => _adjustFontSize(-2),
+                                tooltip: 'Decrease Font Size',
                               ),
                               Text(
                                 '${_fontSize.round()}px',
@@ -248,6 +249,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                               IconButton(
                                 icon: const Icon(Icons.text_increase, color: Colors.white),
                                 onPressed: () => _adjustFontSize(2),
+                                tooltip: 'Increase Font Size',
                               ),
                             ],
                           ),
@@ -263,6 +265,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                       IconButton(
                         icon: const Icon(Icons.replay, color: Colors.white, size: 32),
                         onPressed: _resetScrolling,
+                        tooltip: 'Reset Scrolling',
                       ),
                       IconButton(
                         icon: Icon(
@@ -281,6 +284,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                             }
                           }
                         },
+                        tooltip: _isPlaying ? 'Pause Scrolling' : 'Start Scrolling',
                       ),
                       IconButton(
                         icon: const Icon(Icons.videocam, color: Colors.white, size: 32),
@@ -288,6 +292,7 @@ class _TeleprompterPlayerScreenState extends State<TeleprompterPlayerScreen> {
                           // Navigate to recording screen
                           Navigator.pushNamed(context, '/recording');
                         },
+                        tooltip: 'Go to Recording Screen',
                       ),
                     ],
                   ),
