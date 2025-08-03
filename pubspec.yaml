@@ -44,6 +44,7 @@ dependencies:
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   sqflite: ^2.3.0
+  sqflite_common_ffi: ^2.3.0
   
   # Camera and Video
   camera: ^0.10.5+5

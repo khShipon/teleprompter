@@ -1,8 +1,36 @@
 import 'package:flutter/material.dart';
 import '../core/theme.dart';
+import '../services/settings_service.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  bool _notificationsEnabled = false;
+  String _selectedTheme = 'system';
+  String _selectedLanguage = 'en';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    final notifications = await SettingsService.getNotificationsEnabled();
+    final theme = await SettingsService.getThemeMode();
+    final language = await SettingsService.getLanguage();
+    
+    setState(() {
+      _notificationsEnabled = notifications;
+      _selectedTheme = theme;
+      _selectedLanguage = language;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +109,8 @@ class SettingsScreen extends StatelessWidget {
       children: [
         ListTile(
           title: const Text('App Theme'),
-          subtitle: const Text('Light, Dark, Auto'),
+          subtitle: Text(_getThemeDisplayName(_selectedTheme)),
+          onTap: _showThemeDialog,
         ),
         ListTile(
           title: const Text('App Style'),
@@ -97,7 +126,7 @@ class SettingsScreen extends StatelessWidget {
         ),
         ListTile(
           title: const Text('Language'),
-          subtitle: const Text('Select your language'),
+          subtitle: Text(_selectedLanguage == 'en' ? 'English' : _selectedLanguage),
         ),
       ],
     );
@@ -159,8 +188,13 @@ class SettingsScreen extends StatelessWidget {
         SwitchListTile(
           title: const Text('Enable Notifications'),
           subtitle: const Text('Receive push notifications'),
-          value: false,
-          onChanged: (bool value) {},
+          value: _notificationsEnabled,
+          onChanged: (bool value) async {
+            await SettingsService.setNotificationsEnabled(value);
+            setState(() {
+              _notificationsEnabled = value;
+            });
+          },
         ),
         ListTile(
           title: const Text('Report Issue'),
@@ -179,6 +213,75 @@ class SettingsScreen extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _getThemeDisplayName(String theme) {
+    switch (theme) {
+      case 'light':
+        return 'Light';
+      case 'dark':
+        return 'Dark';
+      case 'system':
+      default:
+        return 'System Default';
+    }
+  }
+
+  void _showThemeDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Choose Theme'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RadioListTile<String>(
+              title: const Text('System Default'),
+              value: 'system',
+              groupValue: _selectedTheme,
+              onChanged: (value) {
+                _updateTheme(value!);
+                Navigator.pop(context);
+              },
+            ),
+            RadioListTile<String>(
+              title: const Text('Light'),
+              value: 'light',
+              groupValue: _selectedTheme,
+              onChanged: (value) {
+                _updateTheme(value!);
+                Navigator.pop(context);
+              },
+            ),
+            RadioListTile<String>(
+              title: const Text('Dark'),
+              value: 'dark',
+              groupValue: _selectedTheme,
+              onChanged: (value) {
+                _updateTheme(value!);
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _updateTheme(String theme) async {
+    await SettingsService.setThemeMode(theme);
+    setState(() {
+      _selectedTheme = theme;
+    });
+    
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Theme changed to ${_getThemeDisplayName(theme)}'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
   }
 
   Widget _buildSection({required String sectionTitle, required List<Widget> children}) {

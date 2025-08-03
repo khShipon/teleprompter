@@ -4,6 +4,7 @@ import '../services/database_service.dart';
 import '../services/onboarding_service.dart';
 import '../widgets/gradient_button.dart';
 import 'teleprompter_player_screen.dart';
+import 'recording_screen.dart';
 
 class ScriptEditorScreen extends StatefulWidget {
   final Script? script;
@@ -76,7 +77,7 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
     super.dispose();
   }
 
-  void _saveScript() {
+  Future<void> _saveScript() async {
     if (_titleController.text.trim().isEmpty || _contentController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please enter both title and content')),
@@ -84,17 +85,45 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
       return;
     }
 
-    // Create or update script
-    final script = Script(
-      id: widget.script?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
-      title: _titleController.text.trim(),
-      content: _contentController.text.trim(),
-      createdAt: widget.script?.createdAt ?? DateTime.now(),
-      updatedAt: DateTime.now(),
-    );
+    try {
+      // Create or update script
+      final script = Script(
+        id: widget.script?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+        title: _titleController.text.trim(),
+        content: _contentController.text.trim(),
+        createdAt: widget.script?.createdAt ?? DateTime.now(),
+        updatedAt: DateTime.now(),
+      );
 
-    DatabaseService().insertScript(script);
-    Navigator.pop(context, script);
+      if (widget.script == null) {
+        await DatabaseService().insertScript(script);
+      } else {
+        await DatabaseService().updateScript(script);
+      }
+      
+      setState(() {
+        _isModified = false;
+      });
+      
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Script saved successfully!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        Navigator.pop(context, script);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error saving script: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
   }
 
   @override
@@ -180,7 +209,17 @@ class _ScriptEditorScreenState extends State<ScriptEditorScreen> {
                     onPressed: () {
                       // Navigate to recording screen
                       if (_contentController.text.trim().isNotEmpty) {
-                        // TODO: Navigate to recording screen with current content
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => RecordingScreen(
+                              scriptContent: _contentController.text.trim(),
+                              scriptTitle: _titleController.text.trim().isNotEmpty
+                                  ? _titleController.text.trim()
+                                  : 'Untitled Script',
+                            ),
+                          ),
+                        );
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Please enter script content to record')),
